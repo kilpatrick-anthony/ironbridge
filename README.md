@@ -1,6 +1,6 @@
 # Iron Bridge Machinery
 
-English and Thai website review drafts, built for `ironbridgemachinery.com`. The site uses static HTML, CSS and JavaScript with no runtime dependencies.
+English and Thai website review drafts, built for `ironbridgemachinery.com`. The site uses static HTML, CSS and JavaScript, with a Vercel Function for enquiry delivery.
 
 ## Preview in Codespaces
 
@@ -11,19 +11,52 @@ npm run preview
 
 Open port **4173** from the Codespaces **Ports** panel and append `/inspections/` or `/th/inspections/` to the forwarded address. Locally, open [Machinery Inspections in English](http://localhost:4173/inspections/) or [Machinery Inspections in Thai](http://localhost:4173/th/inspections/). Use the flags in either header to switch languages. Run the build again after editing a source file, then refresh the browser. The build replaces the generated `dist/` directory.
 
-The enquiry form validates and previews sample details in the browser. It has no delivery address, endpoint or storage. Sourcing needs a machine type or model. Inspection accepts a listing link or the machine type or model. From the coverage map an inspection enquiry prefills the current machine location. Thailand’s sourcing action prefills the delivery location.
+The static preview validates and displays sample enquiries in the browser. Sourcing needs a machine type or model. Inspection accepts a listing link or the machine type or model. The coverage map prefills the current machine location for inspections and the delivery location for Thailand sourcing.
 
 ## Deploy from GitHub
 
-Import the repo from GitHub. Vercel reads the build settings from `vercel.json`. For Cloudflare Pages, use the repository root, no framework preset, build command `npm run build`, and output directory `dist`. Review the preview deployment before connecting the production domain. The review pages use a robots meta tag to keep them out of search results. Remove it once the site is approved for launch. The alternate-language links in each page head point to the corresponding production URLs.
+Import the repo from GitHub. Vercel serves the static `dist/` output and runs `api/enquiry.js` at `/api/enquiry`. For a static-only preview on Cloudflare Pages, use the repository root, no framework preset, build command `npm run build`, and output directory `dist`. Review the preview deployment before connecting the production domain. The review pages use a robots meta tag to keep them out of search results. Remove it once the site is approved for launch. The alternate-language links in each page head point to the corresponding production URLs.
 
 [Cloudflare Pages Git integration](https://developers.cloudflare.com/pages/get-started/git-integration/) · [Vercel build settings](https://vercel.com/docs/builds/configure-a-build)
+
+## Enable enquiry delivery
+
+Both enquiry types go to `info@ironbridgemachinery.com` through the Resend Email API. The sender comes from Vercel configuration. The buyer’s email, when supplied, is used for Reply-To. The endpoint validates the form, checks same-origin browser submissions and rejects a filled honeypot field. Resend deduplicates retries with the same submission ID for 24 hours. Run the endpoint tests with `npm test`. [Resend Send Email API](https://resend.com/docs/api-reference/emails/send-email) · [Resend idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys)
+
+| Vercel variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key with sending access for your verified sending domain. Store as a Vercel Secret. |
+| `ENQUIRY_FROM` | A bare sender address on the Resend-verified domain or subdomain, for example `enquiries@send.ironbridgemachinery.com`. |
+| `ENQUIRY_DELIVERY` | Unset for browser-only review, `test` for private inbox tests, or `live` after receipt is confirmed. |
+| `ENQUIRY_TEST_TOKEN` | A long random token for private test requests. Store as a Vercel Secret and remove it after testing. |
+
+1. Set up `info@ironbridgemachinery.com` with your mailbox provider and confirm that it can receive mail. Add and verify the sending domain or subdomain in Resend using the DNS records supplied by Resend. [Resend domain verification](https://resend.com/docs/dashboard/domains/introduction)
+2. In the Vercel Preview environment, set the four variables with `ENQUIRY_DELIVERY=test` and redeploy the preview. The public form stays in review mode. [Vercel environment variables](https://vercel.com/docs/environment-variables)
+3. Use the preview URL for the private request below. Run it once for sourcing and again for inspection. For the second request, set `"intent":"inspection"` and supply a sample `"listing":"https://example.com/machine"`. Each command generates a fresh request ID. Confirm both `[TEST]` messages actually arrive and contain the expected details and Reply-To.
+4. After confirming receipt, configure `RESEND_API_KEY` and `ENQUIRY_FROM` for Production, set `ENQUIRY_DELIVERY=live` there, and redeploy. Verify that the form says “Send enquiry” and check both enquiry types through the production UI. To return to review mode, unset `ENQUIRY_DELIVERY` and redeploy.
+
+```bash
+preview_url='https://YOUR-PREVIEW-URL'
+read -rs -p 'Enquiry test token: ' enquiry_test_token
+printf '\n'
+request_id="$(node -p 'crypto.randomUUID()')"
+printf 'Authorization: Bearer %s\n' "$enquiry_test_token" |
+  curl --fail-with-body --header @- --header 'Content-Type: application/json' \
+    --data "{
+      \"requestId\":\"$request_id\",\"website\":\"\",\"intent\":\"source\",
+      \"machine\":\"20-tonne excavator\",\"budget\":\"50000\",\"currency\":\"USD\",
+      \"timeframe\":\"3 months\",\"machineLocation\":\"Rotterdam\",\"destination\":\"Bangkok\",
+      \"name\":\"Review test\",\"company\":\"Iron Bridge\",\"email\":\"review@example.com\"
+    }" "$preview_url/api/enquiry"
+unset enquiry_test_token
+```
+
+If Vercel Deployment Protection is on, authenticate the request through the project’s existing protection settings. A response of `{"accepted":true}` confirms Resend accepted the message. Check the mailbox itself before enabling live delivery.
 
 ## Edit the draft
 
 - Edit the English copy in `site/index.html` and Thai copy in `site/th/index.html`. Each page has its own hero photo. Both pages share the same stylesheet, enquiry script and other photos. Keep the section IDs, form field names and mode identifiers consistent across both pages. Form feedback and category prefills are defined in each page’s HTML.
 - Both pages use the supplied dark logo at `site/assets/photos/iron-bridge-logo-dark.png` in the header and footer. To swap it, update the image path and dimensions in both locations. The colour variables are at the top of `site/assets/site.css`. Photos are in `site/assets/photos/`. Update each photo’s alternative text, CSS crop position and credits when replacing it. You can remove an image element to use the section’s typography-led layout.
-- Once an enquiry destination is approved, update `site/assets/enquiry.js` to deliver through a configured handler and update the form copy on both pages. Show confirmation only after successful delivery.
 - The footer’s LinkedIn icon links to the company page. When the remaining official URLs are available, replace each corresponding placeholder button with a link using the same `.social-link` class on both language pages.
 
 ## Inspection coverage and example
@@ -31,7 +64,7 @@ Import the repo from GitHub. Vercel reads the build settings from `vercel.json`.
 - Edit country coverage, regional entries and Iron Bridge locations in [coverage.json](site/assets/maps/coverage.json). Coordinates use longitude, latitude in decimal degrees. The MEVAS coverage page was checked on **27 November 2026**. The map includes the published country list and additional countries named in the same page’s regional descriptions. Western North Africa and the GCC are represented as regions. [MEVAS coverage](https://mevas.net/where-mevas-inspects-machinery)
 - Thailand is a featured buyer and delivery market. If Justin confirms on-site inspection capability, add `"direct-inspection"` to the existing `TH` entry’s `capabilities` array. The same marker will offer both enquiry actions.
 - The basemap is a cropped and projected SVG of Natural Earth’s public-domain 1:110m Admin 0 Countries dataset, version 5.1.2. The map runs locally in the browser and uses approximate marker coordinates. [Natural Earth source dataset](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_admin_0_countries.geojson) · [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/)
-- Both inspections pages link to the English [Iron Bridge Sample Machinery Condition Report](site/assets/reports/iron-bridge-sample-machinery-condition-report.pdf). The site and report share the fictional reference IB-SAMPLE-001 and the four AI-generated excavator images in [inspection-sample](site/assets/photos/inspection-sample/). Keep the website and report details in sync if the example changes.
+- Both homepages and both inspections pages link to the English [Iron Bridge Sample Machinery Condition Report](site/assets/reports/iron-bridge-sample-machinery-condition-report.pdf). The site and report share the fictional reference IB-SAMPLE-001 and the four AI-generated excavator images in [inspection-sample](site/assets/photos/inspection-sample/). Keep the website and report details in sync if the example changes.
 
 ## Photography, fonts and icons
 
@@ -45,8 +78,18 @@ The photographs are illustrative. The source and licence record is below.
 | Telehandlers | Jongleur100 | Worldwide public-domain release by the creator, attribution optional | Cropped to 3:2, saturation reduced, resized and converted to WebP. | [JCB 532s.jpg and licence](https://commons.wikimedia.org/wiki/File:JCB_532s.jpg#Licensing) |
 | Wheel Loaders | R9 Media Photo Collective | Pexels License, attribution optional | Centre-cropped to 3:2, resized to 960 × 640 and converted to WebP. | [Bright Yellow Industrial Wheel Loader in Forest Area](https://www.pexels.com/photo/bright-yellow-industrial-wheel-loader-in-forest-area-33201219/) |
 | Dump trucks | David McElwee | Pexels License, attribution optional | Centre-cropped to 3:2, resized to 960 × 640 and converted to WebP. | [A Dump Truck on a Construction Site](https://www.pexels.com/photo/a-dump-truck-on-a-construction-site-14475776/) |
-| Inspection | Bulat843 | Pexels License, attribution optional | Cropped, resized and converted to WebP. | [Electrician Working with Multimeter in Workshop](https://www.pexels.com/photo/electrician-working-with-multimeter-in-workshop-33531830/) |
+| Homepage inspection scene | OpenAI ImageGen | AI-generated illustration | Responsive 640 px and 1440 px WebP. | [Wide yard scene](site/assets/photos/inspection-yard-1440.webp) |
+| Inspections page scene | OpenAI ImageGen | AI-generated illustration | Responsive 640 px and 1440 px WebP. | [Closer laptop view](site/assets/photos/inspection-laptop-1440.webp) |
 | Shipping | Tom Fisk | Pexels License, attribution optional | Saturation reduced, resized and converted to WebP. Responsive CSS crop. | [Drone Shot of a Docked Cargo Ship at a Port](https://www.pexels.com/photo/drone-shot-of-a-docked-cargo-ship-at-a-port-3856440/) |
+
+<details>
+<summary>Inspection image prompts</summary>
+
+**Homepage.** Photorealistic documentary photograph, landscape 3:2, for Iron Bridge Machinery's homepage inspection section. A machinery technician in credible plain dark navy workwear and safety boots uses an open rugged laptop on a small stable work stand next to an open side service panel on a used yellow tracked excavator in a gravel equipment yard. Natural working pose, attention on the laptop, laptop screen viewed obliquely with no legible text. Show the excavator cab, tracks and base of the boom so it is clearly a tracked excavator, and show the open service panel with believable dark hydraulic components. Focus on the midground and fit the technician, laptop and open panel together across the central 65% of the frame with breathing room around them. Ordinary diffused daylight, slightly dusty worn paint and boots, documentary realism. No logos, captions, glowing interfaces, handshakes or dramatic effects.
+
+**Inspections page.** Photorealistic documentary landscape 3:2 photograph for an independent heavy equipment inspection page. A distinct, closer three-quarter view of a technician in plain navy workwear reviewing an open rugged laptop on a stable portable work stand beside the open service hatch of a weathered yellow used tracked excavator parked in a gravel yard. Technician in profile naturally looking at the laptop, hands realistically positioned, show the laptop's thick textured case and partially oblique screen with no legible readouts, the hatch framing hoses and mechanical components, and a section of steel track at the bottom for context. Keep all three key subjects in the central 70% of the shot, with room above and below. Ordinary soft yard daylight, muted natural colours and genuine wear. No logos, captions, glowing interfaces, dramatic lighting or handshakes.
+
+</details>
 
 Pexels permits commercial use and editing, with optional attribution. [Pexels License](https://www.pexels.com/license/)
 
@@ -59,6 +102,6 @@ The footer uses locally hosted Bootstrap Icons with Iron Bridge colours. The MIT
 ## Before launch
 
 - Approve the English wording, equipment categories, inspection examples and description of support for buyers in Thailand.
-- Confirm the enquiry delivery method and approved contact details, plus any social or messaging URLs to show.
+- Provision the enquiry mailbox, verify receipt through Resend, and confirm approved contact details and social or messaging URLs.
 - Approve the logo and supply any original machinery, inspection detail or shipping photos to use, with permission to publish them. A portrait and a shareable inspection report can be added if supplied and approved.
 - Review and approve the Thai wording before launch and confirm when to connect the production domain.

@@ -94,14 +94,23 @@
 
     <section class="inspection" aria-labelledby="inspection-title">
       <div class="wrap split">
-        <img class="feature-photo inspection-photo" src="assets/photos/inspection.webp" alt="Technician using multimeter probes to test electrical connections" loading="lazy" decoding="async">
+        <figure class="inspection-photo-frame">
+          <img class="feature-photo inspection-photo" src="/assets/photos/inspection-yard-1440.webp"
+               srcset="/assets/photos/inspection-yard-640.webp 640w, /assets/photos/inspection-yard-1440.webp 1440w"
+               sizes="(max-width: 60rem) 100vw, 50vw" alt="Technician using a rugged laptop beside the open service panel of a used tracked excavator" width="1440" height="960" loading="lazy" decoding="async">
+        </figure>
         <div class="feature-copy">
           <h2 id="inspection-title">Already found a machine?</h2>
           <p>Share the listing with us and tell us what you’d like checked. We can discuss arranging an independent inspection or test run before you decide whether to buy.</p>
           <p>Depending on the inspection scope, you can ask to see the displayed hours, check for visible wear, or have the undercarriage and hydraulics assessed.</p>
           <div class="inspection-actions">
-            <a class="button button-ink" href="/inspections/">Explore machinery inspections</a>
-            <a class="text-link" href="#enquiry" data-enquiry="inspection">Share a listing</a>
+            <a class="button button-ink" href="#enquiry" data-enquiry="inspection">Share a listing</a>
+            <a class="text-link" href="/inspections/">Explore machinery inspections</a>
+          </div>
+          <div class="inspection-report">
+            <p>See how a condition report records findings, photos and recommended follow-up.</p>
+            <a class="text-link" href="/assets/reports/iron-bridge-sample-machinery-condition-report.pdf" aria-describedby="sample-disclosure">View a sample inspection report (PDF)</a>
+            <p class="sample-note" id="sample-disclosure">Sample only. The machine details and findings are fictional, and the images are AI-generated.</p>
           </div>
         </div>
       </div>
@@ -161,17 +170,21 @@
         <div class="enquiry-intro">
           <h2 id="enquiry" tabindex="-1">Send an enquiry</h2>
           <p>Tell us what you need or share a machine you’d like inspected.</p>
-          <aside class="review-note">
+          <aside class="review-note" id="enquiry-review-note">
             <p class="eyebrow">Review draft</p>
-            <p>Email and form delivery are currently unconfigured. Use sample details to preview an enquiry in this browser.</p>
+            <p>Enquiry delivery is currently disabled. Use sample details to preview an enquiry in this browser.</p>
           </aside>
         </div>
         <form id="enquiry-form" method="post"
               data-empty-message="Enter a value for this field."
               data-contact-message="Enter an email address or phone number."
               data-listing-message="Enter a listing link starting with https:// or http://."
-              data-inspection-message="Enter a listing link or describe the machine in the next field.">
-          <noscript><p>Enable JavaScript to preview an enquiry.</p></noscript>
+              data-inspection-message="Enter a listing link or describe the machine in the next field."
+              data-submit-label="Send enquiry"
+              data-sending-message="Sending your enquiry…"
+              data-sent-message="Your enquiry was sent."
+              data-failure-message="We couldn’t send your enquiry. Your details are still here. Please try again.">
+          <noscript><p>Enable JavaScript to use the enquiry form.</p></noscript>
           <fieldset class="form-fields" id="enquiry-fields" disabled>
             <fieldset class="intent">
               <legend>What can we help with?</legend>
@@ -204,8 +217,12 @@
                 <label>Phone<input type="tel" name="phone" autocomplete="tel" maxlength="60"></label>
               </div>
             </fieldset>
+            <div hidden>
+              <label>Leave this field blank<input name="website" autocomplete="off" tabindex="-1"></label>
+            </div>
             <button class="button button-primary" type="submit">Preview enquiry</button>
           </fieldset>
+          <p class="enquiry-delivery-status" id="enquiry-delivery-status" role="status"></p>
           <section class="enquiry-preview" id="enquiry-preview" aria-labelledby="preview-title" hidden>
             <h3 id="preview-title" tabindex="-1" aria-describedby="preview-status">Enquiry preview</h3>
             <p id="preview-status">These details are visible only in this browser. Your enquiry has not been sent.</p>
@@ -225,7 +242,6 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597188115094" aria-label="Facebook" title="Facebook"><img src="/assets/social/facebook.svg" alt="" width="18" height="18"></a>
           <a class="social-link" href="https://www.instagram.com/ironbridgeinternational/?utm_source=ig_web_button_share_sheet" aria-label="Instagram" title="Instagram"><img src="/assets/social/instagram.svg" alt="" width="18" height="18"></a>
           <button class="social-link" type="button" aria-label="WhatsApp" title="WhatsApp" disabled><img src="/assets/social/whatsapp.svg" alt="" width="18" height="18"></button>
-          <button class="social-link" type="button" aria-label="TikTok" title="TikTok" disabled><img src="/assets/social/tiktok.svg" alt="" width="18" height="18"></button>
         </div>
         <a href="#main">Back to top</a>
       </div>

@@ -1,5 +1,12 @@
 .site-nav [aria-current="page"] { color: var(--gold-hover); }
 .inspection-intro { padding-block: clamp(2rem, 4.6vw, 4.2rem); }
+.inspection-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.inspection-detail img { width: 100%; height: auto; }
 .inspection-intro .eyebrow { color: var(--ochre); margin-bottom: .55rem; }
 .inspection-intro h1 { font-size: clamp(2.8rem, 6vw, 5.6rem); letter-spacing: -.02em; text-transform: uppercase; }
 .inspection-intro h1:lang(th) { font-size: clamp(2rem, 4.5vw, 4rem); letter-spacing: normal; line-height: 1.18; }
@@ -234,6 +241,7 @@
 }
 
 @media (max-width: 50rem) {
+  .inspection-intro-grid { grid-template-columns: minmax(0, 1fr); }
   .coverage-dashboard {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;

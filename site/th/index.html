@@ -94,14 +94,23 @@
 
     <section class="inspection" aria-labelledby="inspection-title">
       <div class="wrap split">
-        <img class="feature-photo inspection-photo" src="/assets/photos/inspection.webp" alt="ช่างเทคนิคใช้หัววัดมัลติมิเตอร์ตรวจสอบจุดต่อสายไฟ" loading="lazy" decoding="async">
+        <figure class="inspection-photo-frame">
+          <img class="feature-photo inspection-photo" src="/assets/photos/inspection-yard-1440.webp"
+               srcset="/assets/photos/inspection-yard-640.webp 640w, /assets/photos/inspection-yard-1440.webp 1440w"
+               sizes="(max-width: 60rem) 100vw, 50vw" alt="ช่างเทคนิคใช้แล็ปท็อปแบบทนทานข้างช่องซ่อมบำรุงที่เปิดอยู่ของรถขุดตีนตะขาบมือสอง" width="1440" height="960" loading="lazy" decoding="async">
+        </figure>
         <div class="feature-copy">
           <h2 id="inspection-title">มีเครื่องจักรที่สนใจแล้วหรือยัง?</h2>
           <p>ส่งลิงก์ประกาศขายพร้อมระบุจุดที่อยากให้ตรวจสอบ เราช่วยประสานการตรวจสภาพโดยผู้ตรวจอิสระหรือการทดลองเดินเครื่องก่อนตัดสินใจซื้อได้</p>
           <p>คุณสามารถขอให้ตรวจชั่วโมงการทำงานที่แสดงบนหน้าปัด ร่องรอยการสึกหรอ ช่วงล่าง หรือระบบไฮดรอลิกได้ตามขอบเขตการตรวจที่ตกลงกัน</p>
           <div class="inspection-actions">
-            <a class="button button-ink" href="/th/inspections/">ดูรายละเอียดการตรวจสภาพ</a>
-            <a class="text-link" href="#enquiry" data-enquiry="inspection">ส่งลิงก์ประกาศขาย</a>
+            <a class="button button-ink" href="#enquiry" data-enquiry="inspection">ส่งลิงก์ประกาศขาย</a>
+            <a class="text-link" href="/th/inspections/">ดูรายละเอียดการตรวจสภาพ</a>
+          </div>
+          <div class="inspection-report">
+            <p>ดูตัวอย่างการบันทึกผลตรวจ ภาพถ่าย และข้อแนะนำสำหรับการตรวจติดตามในรายงานสภาพเครื่องจักร</p>
+            <a class="text-link" href="/assets/reports/iron-bridge-sample-machinery-condition-report.pdf" aria-describedby="sample-disclosure">ดูรายงานการตรวจสภาพตัวอย่าง (PDF ภาษาอังกฤษ)</a>
+            <p class="sample-note" id="sample-disclosure">เพื่อเป็นตัวอย่างเท่านั้น ข้อมูลเครื่องจักรและผลตรวจเป็นเรื่องสมมติ และภาพสร้างด้วย AI</p>
           </div>
         </div>
       </div>
@@ -161,9 +170,9 @@
         <div class="enquiry-intro">
           <h2 id="enquiry" tabindex="-1">ส่งคำสอบถาม</h2>
           <p>ระบุเครื่องจักรที่ต้องการ หรือส่งลิงก์ประกาศขายของเครื่องที่อยากให้ตรวจสภาพ</p>
-          <aside class="review-note">
+          <aside class="review-note" id="enquiry-review-note">
             <p class="eyebrow">ฉบับทดสอบ</p>
-            <p>ขณะนี้ยังไม่ได้ตั้งค่าอีเมลหรือระบบรับข้อมูลจากแบบฟอร์ม โปรดใช้ข้อมูลสมมติเพื่อทดลองกรอกแบบฟอร์ม</p>
+            <p>ขณะนี้ยังไม่เปิดรับคำสอบถาม โปรดใช้ข้อมูลสมมติเพื่อทดลองกรอกแบบฟอร์มในเบราว์เซอร์นี้</p>
           </aside>
         </div>
         <form id="enquiry-form" method="post"
@@ -171,8 +180,12 @@
               data-contact-message="กรอกอีเมลหรือหมายเลขโทรศัพท์"
               data-email-message="กรอกอีเมลให้ถูกต้อง เช่น name@example.com"
               data-listing-message="กรอกลิงก์ประกาศขายที่ขึ้นต้นด้วย https:// หรือ http://"
-              data-inspection-message="กรอกลิงก์ประกาศขาย หรือระบุประเภทหรือรุ่นเครื่องจักรในช่องถัดไป">
-          <noscript><p>เปิดใช้งาน JavaScript เพื่อดูตัวอย่างข้อมูลที่กรอก</p></noscript>
+              data-inspection-message="กรอกลิงก์ประกาศขาย หรือระบุประเภทหรือรุ่นเครื่องจักรในช่องถัดไป"
+              data-submit-label="ส่งคำสอบถาม"
+              data-sending-message="กำลังส่งคำสอบถาม…"
+              data-sent-message="ส่งคำสอบถามแล้ว"
+              data-failure-message="ส่งคำสอบถามไม่สำเร็จ ข้อมูลที่กรอกไว้ยังอยู่ในแบบฟอร์ม โปรดลองอีกครั้ง">
+          <noscript><p>เปิดใช้งาน JavaScript เพื่อใช้แบบฟอร์มสอบถาม</p></noscript>
           <fieldset class="form-fields" id="enquiry-fields" disabled>
             <fieldset class="intent">
               <legend>ต้องการให้เราช่วยเรื่องใด?</legend>
@@ -205,8 +218,12 @@
                 <label>เบอร์โทรศัพท์<input type="tel" name="phone" autocomplete="tel" maxlength="60"></label>
               </div>
             </fieldset>
+            <div hidden>
+              <label>เว้นช่องนี้ว่างไว้<input name="website" autocomplete="off" tabindex="-1"></label>
+            </div>
             <button class="button button-primary" type="submit">ดูตัวอย่างข้อมูลที่กรอก</button>
           </fieldset>
+          <p class="enquiry-delivery-status" id="enquiry-delivery-status" role="status"></p>
           <section class="enquiry-preview" id="enquiry-preview" aria-labelledby="preview-title" hidden>
             <h3 id="preview-title" tabindex="-1" aria-describedby="preview-status">ตัวอย่างข้อมูลที่กรอก</h3>
             <p id="preview-status">ข้อมูลนี้แสดงเฉพาะในเบราว์เซอร์นี้ ยังไม่มีการส่งข้อมูล</p>
@@ -226,7 +243,6 @@
           <a class="social-link" href="https://www.facebook.com/profile.php?id=61597188115094" lang="en" aria-label="Facebook" title="Facebook"><img src="/assets/social/facebook.svg" alt="" width="18" height="18"></a>
           <a class="social-link" href="https://www.instagram.com/ironbridgeinternational/?utm_source=ig_web_button_share_sheet" lang="en" aria-label="Instagram" title="Instagram"><img src="/assets/social/instagram.svg" alt="" width="18" height="18"></a>
           <button class="social-link" type="button" lang="en" aria-label="WhatsApp" title="WhatsApp" disabled><img src="/assets/social/whatsapp.svg" alt="" width="18" height="18"></button>
-          <button class="social-link" type="button" lang="en" aria-label="TikTok" title="TikTok" disabled><img src="/assets/social/tiktok.svg" alt="" width="18" height="18"></button>
         </div>
         <a href="#main">กลับขึ้นด้านบน</a>
       </div>

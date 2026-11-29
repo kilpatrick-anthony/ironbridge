@@ -3,6 +3,9 @@ const fields = document.querySelector('#enquiry-fields');
 const preview = document.querySelector('#enquiry-preview');
 const previewTitle = document.querySelector('#preview-title');
 const previewDetails = document.querySelector('#preview-details');
+const reviewNote = document.querySelector('#enquiry-review-note');
+const deliveryStatus = document.querySelector('#enquiry-delivery-status');
+const submitButton = form.querySelector('button[type="submit"]');
 
 const intent = form.elements.namedItem('intent');
 const machine = form.elements.namedItem('machine');
@@ -16,11 +19,20 @@ const listingLabel = listing.closest('label');
 const listingOptional = document.querySelector('#listing-optional');
 const sourceInstructions = document.querySelector('#source-instructions');
 const inspectionInstructions = document.querySelector('#inspection-instructions');
-const textFields = fields.querySelectorAll('input:not([type="radio"])');
+const textFields = fields.querySelectorAll('input:not([type="radio"], [name="website"])');
+const endpoint = '/api/enquiry';
+let liveDelivery = false;
+let sending = false;
+let lastSubmission;
 
 function clearPreview() {
   preview.hidden = true;
   previewDetails.replaceChildren();
+}
+
+function clearFeedback() {
+  clearPreview();
+  if (!sending) deliveryStatus.textContent = '';
 }
 
 function updateEnquiryMode() {
@@ -48,12 +60,13 @@ form.addEventListener('input', (event) => {
     email.setCustomValidity('');
     if (event.target === machine) listing.setCustomValidity('');
   }
-  clearPreview();
+  clearFeedback();
 });
 
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  clearPreview();
+  if (sending) return;
+  clearFeedback();
 
   for (const field of textFields) {
     field.setCustomValidity(field.required && !field.value.trim() ? form.dataset.emptyMessage : '');
@@ -73,14 +86,17 @@ form.addEventListener('submit', (event) => {
 
   if (!form.reportValidity()) return;
 
-  for (const field of fields.querySelectorAll('input')) {
-    if (field.type === 'radio' && !field.checked) continue;
-    const value = field.type === 'radio'
-      ? field.labels[0].textContent.trim()
-      : field.value.trim();
-    if (!value) continue;
+  if (liveDelivery) {
+    await sendEnquiry();
+    return;
+  }
 
-    const label = field.type === 'radio'
+  for (const field of fields.querySelectorAll('input:not([name="website"])')) {
+    const isRadio = field.type === 'radio';
+    if (isRadio && !field.checked) continue;
+    const value = isRadio ? field.labels[0].textContent.trim() : field.value.trim();
+    if (!value) continue;
+    const label = isRadio
       ? field.closest('fieldset').querySelector('legend').textContent
       : field.labels[0].firstChild.textContent.trim();
     const term = document.createElement('dt');
@@ -94,17 +110,61 @@ form.addEventListener('submit', (event) => {
   previewTitle.focus();
 });
 
+async function sendEnquiry() {
+  const details = Object.fromEntries(new FormData(form));
+  const snapshot = JSON.stringify(details);
+  if (lastSubmission?.snapshot === snapshot && lastSubmission.accepted) {
+    deliveryStatus.textContent = form.dataset.sentMessage;
+    return;
+  }
+
+  const retryId = lastSubmission?.snapshot === snapshot ? lastSubmission.requestId : null;
+  sending = true;
+  fields.disabled = true;
+  deliveryStatus.textContent = form.dataset.sendingMessage;
+  try {
+    const requestId = retryId ?? crypto.randomUUID();
+    lastSubmission = { snapshot, requestId, accepted: false };
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...details, requestId }),
+      signal: AbortSignal.timeout(12000),
+    });
+    if (!response.ok || (await response.json()).accepted !== true) throw new Error('Delivery failed');
+    lastSubmission.accepted = true;
+    deliveryStatus.textContent = form.dataset.sentMessage;
+  } catch {
+    deliveryStatus.textContent = form.dataset.failureMessage;
+  } finally {
+    fields.disabled = false;
+    sending = false;
+  }
+}
+
+async function checkDeliveryMode() {
+  try {
+    const response = await fetch(endpoint, { cache: 'no-store', signal: AbortSignal.timeout(3000) });
+    if (!response.ok || (await response.json()).live !== true) return;
+    liveDelivery = true;
+    reviewNote.hidden = true;
+    submitButton.textContent = form.dataset.submitLabel;
+  } catch {
+    // The static Codespaces preview can still show a local enquiry preview.
+  }
+}
+
 document.querySelectorAll('[data-enquiry]').forEach((link) => {
   link.addEventListener('click', () => {
     if (intent.value !== link.dataset.enquiry) {
       intent.value = link.dataset.enquiry;
       updateEnquiryMode();
-      clearPreview();
+      clearFeedback();
     }
     if (link.dataset.machine && machine.value !== link.dataset.machine) {
       machine.value = link.dataset.machine;
       machine.setCustomValidity('');
-      clearPreview();
+      clearFeedback();
     }
   });
 });
@@ -123,3 +183,4 @@ if (requestedIntent === 'inspection' || requestedIntent === 'source') {
 updateEnquiryMode();
 form.noValidate = true;
 fields.disabled = false;
+void checkDeliveryMode();
