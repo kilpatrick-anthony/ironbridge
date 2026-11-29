@@ -202,6 +202,25 @@
 .location-actions:not(:empty) { margin-top: .85rem; }
 .coverage-note { margin-top: .8rem; color: var(--light-text); font-size: .875rem; }
 
+.coverage-preview { padding-block: clamp(1.75rem, 3vw, 2.75rem); }
+.coverage-preview .coverage-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .9rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.coverage-preview .coverage-dashboard {
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "map search" "map selection";
+}
+.coverage-preview .coverage-viewport { min-height: clamp(16rem, 24vw, 21rem); }
+.coverage-search { grid-area: search; }
+.coverage-search summary { padding: .75rem 1rem; font-size: .94rem; font-weight: 700; cursor: pointer; }
+.coverage-search summary:hover { color: var(--gold-hover); }
+.coverage-search .coverage-filters { padding-top: .25rem; }
+
 .inspection-guide-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem clamp(1.2rem, 3vw, 3rem); }
 .inspection-guide-grid > div { padding-top: .85rem; border-top: 2px solid var(--gold); }
 .inspection-guide-grid h2 { font-size: clamp(1.75rem, 2.75vw, 2.8rem); text-transform: none; }
@@ -249,6 +268,9 @@
   }
   .coverage-map { border-inline-end: 0; border-top: 1px solid var(--map-line); }
   .coverage-viewport { min-height: clamp(13.5rem, 60vw, 24rem); }
+  .coverage-preview .coverage-dashboard { grid-template-rows: auto; grid-template-areas: "map" "search" "selection"; }
+  .coverage-preview .coverage-map { border-top: 0; border-bottom: 1px solid var(--map-line); }
+  .coverage-preview .coverage-viewport { min-height: clamp(13.5rem, 45vw, 18rem); }
   #coverage-list { height: 6.35rem; }
   .coverage-zoom { inset: .5rem auto auto .5rem; }
   .coverage-zoom button { min-height: 2.5rem; }

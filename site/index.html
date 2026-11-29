@@ -10,6 +10,8 @@
   <link rel="alternate" hreflang="en" href="https://ironbridgemachinery.com/">
   <link rel="alternate" hreflang="th" href="https://ironbridgemachinery.com/th/">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="/assets/maps/inspections.css">
+  <script src="/assets/maps/coverage.js" type="module"></script>
   <script src="assets/enquiry.js" defer></script>
   <script src="/assets/navigation.js" defer></script>
 </head>
@@ -105,7 +107,6 @@
           <p>Depending on the inspection scope, you can ask to see the displayed hours, check for visible wear, or have the undercarriage and hydraulics assessed.</p>
           <div class="inspection-actions">
             <a class="button button-ink" href="#enquiry" data-enquiry="inspection">Share a listing</a>
-            <a class="text-link" href="/inspections/">Explore machinery inspections</a>
           </div>
           <div class="inspection-report">
             <p>See how a condition report records findings, photos and recommended follow-up.</p>
@@ -113,6 +114,66 @@
             <p class="sample-note" id="sample-disclosure">Sample only. The machine details and findings are fictional, and the images are AI-generated.</p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="coverage coverage-preview dark" id="coverage" aria-labelledby="coverage-title">
+      <div class="wrap">
+        <div class="coverage-heading">
+          <div>
+            <h2 id="coverage-title">Explore inspection coverage</h2>
+            <p>Select a marker to see where we can help arrange an inspection.</p>
+          </div>
+          <a class="button button-outline" href="/inspections/">Explore machinery inspections</a>
+        </div>
+        <div class="coverage-dashboard" data-coverage data-home="/">
+          <div class="coverage-map">
+            <div class="coverage-viewport" id="coverage-viewport" role="group" aria-label="World map of inspection and delivery enquiries">
+              <img id="world-map" class="world-map" src="/assets/maps/world.svg" alt="" width="1080" height="480" decoding="async" draggable="false">
+              <div class="coverage-markers" id="coverage-markers"></div>
+              <div class="coverage-zoom" id="coverage-zoom" hidden>
+                <button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
+                <button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
+                <button type="button" id="reset-map" aria-label="Reset map" title="Reset map">Reset map</button>
+              </div>
+            </div>
+            <div class="coverage-map-meta">
+              <ul class="coverage-legend">
+                <li><span class="coverage-symbol partner" aria-hidden="true"></span>Inspection locations</li>
+                <li><span class="coverage-symbol buyer" aria-hidden="true"></span>Buyer market and delivery enquiries</li>
+              </ul>
+              <a href="https://www.naturalearthdata.com/about/terms-of-use/">Made with Natural Earth</a>
+            </div>
+          </div>
+          <details class="coverage-search">
+            <summary>Search locations</summary>
+            <div class="coverage-filters" id="coverage-filters" hidden>
+              <label for="location-search">Find a country or region</label>
+              <input id="location-search" type="search" placeholder="e.g. Germany or Thailand" autocomplete="off" aria-controls="coverage-list">
+              <label for="region-filter">Region</label>
+              <div class="region-select">
+                <select id="region-filter" aria-controls="coverage-list"><option value="">World view</option></select>
+              </div>
+            </div>
+            <div class="coverage-directory">
+              <p id="locations-label">Locations <span id="location-count" role="status"></span></p>
+              <p id="location-keyboard-help" class="visually-hidden"></p>
+              <ul id="coverage-list" aria-labelledby="locations-label"><li>Loading locations…</li></ul>
+              <noscript><p>Enable JavaScript to search coverage and select map locations.</p></noscript>
+            </div>
+          </details>
+          <div class="coverage-selection">
+            <div id="location-summary" aria-live="polite">
+              <p id="location-kind" class="location-kind"><span><span class="coverage-symbol buyer" aria-hidden="true"></span>Buyer market and delivery enquiries</span></p>
+              <h3 id="location-name">Thailand</h3>
+              <p id="location-description">Buying for Thailand? Tell us what machine you need. We can help source it, arrange an inspection where the machine is located and coordinate shipping.</p>
+            </div>
+            <div class="location-actions" id="location-actions">
+              <a class="button button-primary" href="/?intent=source&amp;destination=Thailand#enquiry">Request a machine</a>
+            </div>
+          </div>
+        </div>
+        <p class="coverage-note">Inspection availability depends on the machine and its location. Markers show approximate locations.</p>
       </div>
     </section>
 
