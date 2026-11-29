@@ -231,10 +231,6 @@
         <div class="enquiry-intro">
           <h2 id="enquiry" tabindex="-1">ส่งคำสอบถาม</h2>
           <p>ระบุเครื่องจักรที่ต้องการ หรือส่งลิงก์ประกาศขายของเครื่องที่อยากให้ตรวจสภาพ</p>
-          <aside class="review-note" id="enquiry-review-note">
-            <p class="eyebrow">ฉบับทดสอบ</p>
-            <p>ขณะนี้ยังไม่เปิดรับคำสอบถาม โปรดใช้ข้อมูลสมมติเพื่อทดลองกรอกแบบฟอร์มในเบราว์เซอร์นี้</p>
-          </aside>
         </div>
         <form id="enquiry-form" method="post"
               data-empty-message="กรอกข้อมูลในช่องนี้"
@@ -242,7 +238,6 @@
               data-email-message="กรอกอีเมลให้ถูกต้อง เช่น name@example.com"
               data-listing-message="กรอกลิงก์ประกาศขายที่ขึ้นต้นด้วย https:// หรือ http://"
               data-inspection-message="กรอกลิงก์ประกาศขาย หรือระบุประเภทหรือรุ่นเครื่องจักรในช่องถัดไป"
-              data-submit-label="ส่งคำสอบถาม"
               data-sending-message="กำลังส่งคำสอบถาม…"
               data-sent-message="ส่งคำสอบถามแล้ว"
               data-failure-message="ส่งคำสอบถามไม่สำเร็จ ข้อมูลที่กรอกไว้ยังอยู่ในแบบฟอร์ม โปรดลองอีกครั้ง">
@@ -282,14 +277,10 @@
             <div hidden>
               <label>เว้นช่องนี้ว่างไว้<input name="website" autocomplete="off" tabindex="-1"></label>
             </div>
-            <button class="button button-primary" type="submit">ดูตัวอย่างข้อมูลที่กรอก</button>
+            <button class="button button-primary" type="submit">ส่งคำสอบถาม</button>
           </fieldset>
           <p class="enquiry-delivery-status" id="enquiry-delivery-status" role="status"></p>
-          <section class="enquiry-preview" id="enquiry-preview" aria-labelledby="preview-title" hidden>
-            <h3 id="preview-title" tabindex="-1" aria-describedby="preview-status">ตัวอย่างข้อมูลที่กรอก</h3>
-            <p id="preview-status">ข้อมูลนี้แสดงเฉพาะในเบราว์เซอร์นี้ ยังไม่มีการส่งข้อมูล</p>
-            <dl id="preview-details"></dl>
-          </section>
+          <p class="enquiry-email" id="enquiry-email" role="status" hidden>กรุณาส่งคำสอบถามทางอีเมลที่ <a href="mailto:info@ironbridgemachinery.com" lang="en">info@ironbridgemachinery.com</a></p>
         </form>
       </div>
     </section>

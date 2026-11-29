@@ -11,7 +11,7 @@ npm run preview
 
 Open port **4173** from the Codespaces **Ports** panel and append `/inspections/` or `/th/inspections/` to the forwarded address. Locally, open [Machinery Inspections in English](http://localhost:4173/inspections/) or [Machinery Inspections in Thai](http://localhost:4173/th/inspections/). Use the flags in either header to switch languages. Run the build again after editing a source file, then refresh the browser. The build replaces the generated `dist/` directory.
 
-The static preview validates and displays sample enquiries in the browser. Sourcing needs a machine type or model. Inspection accepts a listing link or the machine type or model. The coverage map prefills the current machine location for inspections and the delivery location for Thailand sourcing.
+The static preview displays the enquiry form and offers an email link. Form submissions require the Vercel Function and live delivery settings. Sourcing needs a machine type or model. Inspection accepts a listing link or the machine type or model. The coverage map prefills the current machine location for inspections and the delivery location for Thailand sourcing.
 
 ## Deploy from GitHub
 
@@ -27,13 +27,13 @@ Both enquiry types go to `info@ironbridgemachinery.com` through the Resend Email
 | --- | --- |
 | `RESEND_API_KEY` | Resend API key with sending access for your verified sending domain. Store as a Vercel Secret. |
 | `ENQUIRY_FROM` | A bare sender address on the Resend-verified domain or subdomain, for example `enquiries@send.ironbridgemachinery.com`. |
-| `ENQUIRY_DELIVERY` | Unset for browser-only review, `test` for private inbox tests, or `live` after receipt is confirmed. |
+| `ENQUIRY_DELIVERY` | Unset to keep the form disabled, `test` for private inbox tests, or `live` after receipt is confirmed. |
 | `ENQUIRY_TEST_TOKEN` | A long random token for private test requests. Store as a Vercel Secret and remove it after testing. |
 
 1. Set up `info@ironbridgemachinery.com` with your mailbox provider and confirm that it can receive mail. Add and verify the sending domain or subdomain in Resend using the DNS records supplied by Resend. [Resend domain verification](https://resend.com/docs/dashboard/domains/introduction)
-2. In the Vercel Preview environment, set the four variables with `ENQUIRY_DELIVERY=test` and redeploy the preview. The public form stays in review mode. [Vercel environment variables](https://vercel.com/docs/environment-variables)
+2. In the Vercel Preview environment, set the four variables with `ENQUIRY_DELIVERY=test` and redeploy the preview. The public form stays disabled. [Vercel environment variables](https://vercel.com/docs/environment-variables)
 3. Use the preview URL for the private request below. Run it once for sourcing and again for inspection. For the second request, set `"intent":"inspection"` and supply a sample `"listing":"https://example.com/machine"`. Each command generates a fresh request ID. Confirm both `[TEST]` messages actually arrive and contain the expected details and Reply-To.
-4. After confirming receipt, configure `RESEND_API_KEY` and `ENQUIRY_FROM` for Production, set `ENQUIRY_DELIVERY=live` there, and redeploy. Verify that the form says “Send enquiry” and check both enquiry types through the production UI. To return to review mode, unset `ENQUIRY_DELIVERY` and redeploy.
+4. After confirming receipt, configure `RESEND_API_KEY` and `ENQUIRY_FROM` for Production, set `ENQUIRY_DELIVERY=live` there, and redeploy. Verify that the form is enabled and check both enquiry types through the production UI. To disable the form, unset `ENQUIRY_DELIVERY` and redeploy.
 
 ```bash
 preview_url='https://YOUR-PREVIEW-URL'

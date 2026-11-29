@@ -1,11 +1,7 @@
 const form = document.querySelector('#enquiry-form');
 const fields = document.querySelector('#enquiry-fields');
-const preview = document.querySelector('#enquiry-preview');
-const previewTitle = document.querySelector('#preview-title');
-const previewDetails = document.querySelector('#preview-details');
-const reviewNote = document.querySelector('#enquiry-review-note');
+const enquiryEmail = document.querySelector('#enquiry-email');
 const deliveryStatus = document.querySelector('#enquiry-delivery-status');
-const submitButton = form.querySelector('button[type="submit"]');
 
 const intent = form.elements.namedItem('intent');
 const machine = form.elements.namedItem('machine');
@@ -21,17 +17,10 @@ const sourceInstructions = document.querySelector('#source-instructions');
 const inspectionInstructions = document.querySelector('#inspection-instructions');
 const textFields = fields.querySelectorAll('input:not([type="radio"], [name="website"])');
 const endpoint = '/api/enquiry';
-let liveDelivery = false;
 let sending = false;
 let lastSubmission;
 
-function clearPreview() {
-  preview.hidden = true;
-  previewDetails.replaceChildren();
-}
-
 function clearFeedback() {
-  clearPreview();
   if (!sending) deliveryStatus.textContent = '';
 }
 
@@ -65,7 +54,7 @@ form.addEventListener('input', (event) => {
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (sending) return;
+  if (fields.disabled) return;
   clearFeedback();
 
   for (const field of textFields) {
@@ -86,28 +75,7 @@ form.addEventListener('submit', async (event) => {
 
   if (!form.reportValidity()) return;
 
-  if (liveDelivery) {
-    await sendEnquiry();
-    return;
-  }
-
-  for (const field of fields.querySelectorAll('input:not([name="website"])')) {
-    const isRadio = field.type === 'radio';
-    if (isRadio && !field.checked) continue;
-    const value = isRadio ? field.labels[0].textContent.trim() : field.value.trim();
-    if (!value) continue;
-    const label = isRadio
-      ? field.closest('fieldset').querySelector('legend').textContent
-      : field.labels[0].firstChild.textContent.trim();
-    const term = document.createElement('dt');
-    const description = document.createElement('dd');
-    term.textContent = label;
-    description.textContent = value;
-    previewDetails.append(term, description);
-  }
-
-  preview.hidden = false;
-  previewTitle.focus();
+  await sendEnquiry();
 });
 
 async function sendEnquiry() {
@@ -145,13 +113,14 @@ async function sendEnquiry() {
 async function checkDeliveryMode() {
   try {
     const response = await fetch(endpoint, { cache: 'no-store', signal: AbortSignal.timeout(3000) });
-    if (!response.ok || (await response.json()).live !== true) return;
-    liveDelivery = true;
-    reviewNote.hidden = true;
-    submitButton.textContent = form.dataset.submitLabel;
+    if (response.ok && (await response.json()).live === true) {
+      fields.disabled = false;
+      return;
+    }
   } catch {
-    // The static Codespaces preview can still show a local enquiry preview.
+    // The direct email link is available when the delivery check fails.
   }
+  enquiryEmail.hidden = false;
 }
 
 document.querySelectorAll('[data-enquiry]').forEach((link) => {
@@ -182,5 +151,4 @@ if (requestedIntent === 'inspection' || requestedIntent === 'source') {
 
 updateEnquiryMode();
 form.noValidate = true;
-fields.disabled = false;
 void checkDeliveryMode();

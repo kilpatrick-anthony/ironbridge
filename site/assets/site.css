@@ -262,8 +262,6 @@ input, button { font: inherit; }
 .enquiry { background: var(--stone); }
 .enquiry-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
 .enquiry-intro > p { margin-top: 1rem; color: var(--muted); max-width: 35ch; }
-.review-note { margin-top: 1.6rem; padding: 1rem 1.25rem; border-left: .2rem solid var(--ochre); background: var(--paper); }
-.review-note p + p { margin-top: .4rem; }
 form { background: var(--white); border: 1px solid var(--line); padding: clamp(1rem, 3vw, 2.25rem); min-width: 0; }
 fieldset { border: 0; min-inline-size: 0; padding: 0; }
 legend { padding: 0; font-weight: 700; margin-bottom: .5rem; }
@@ -292,10 +290,7 @@ legend { padding: 0; font-weight: 700; margin-bottom: .5rem; }
 .optional { color: var(--muted); font-weight: 400; }
 .form-fields button { margin-top: 1.4rem; }
 .enquiry-delivery-status:not(:empty) { margin-top: 1rem; font-weight: 700; }
-.enquiry-preview { margin-top: 1.5rem; border-top: .2rem solid var(--ochre); padding: 1.25rem; background: var(--paper); overflow-wrap: anywhere; }
-.enquiry-preview p { margin-block: .55rem 1rem; }
-.enquiry-preview dt { font-weight: 700; }
-.enquiry-preview dd + dt { margin-top: .5rem; }
+.enquiry-email { margin-top: 1rem; overflow-wrap: anywhere; }
 
 .site-footer { background: var(--deep); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: .75rem 1rem; flex-wrap: wrap; min-height: 4.5rem; padding-block: 1rem; }

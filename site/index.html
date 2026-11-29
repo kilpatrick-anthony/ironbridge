@@ -231,17 +231,12 @@
         <div class="enquiry-intro">
           <h2 id="enquiry" tabindex="-1">Send an enquiry</h2>
           <p>Tell us what you need or share a machine you’d like inspected.</p>
-          <aside class="review-note" id="enquiry-review-note">
-            <p class="eyebrow">Review draft</p>
-            <p>Enquiry delivery is currently disabled. Use sample details to preview an enquiry in this browser.</p>
-          </aside>
         </div>
         <form id="enquiry-form" method="post"
               data-empty-message="Enter a value for this field."
               data-contact-message="Enter an email address or phone number."
               data-listing-message="Enter a listing link starting with https:// or http://."
               data-inspection-message="Enter a listing link or describe the machine in the next field."
-              data-submit-label="Send enquiry"
               data-sending-message="Sending your enquiry…"
               data-sent-message="Your enquiry was sent."
               data-failure-message="We couldn’t send your enquiry. Your details are still here. Please try again.">
@@ -281,14 +276,10 @@
             <div hidden>
               <label>Leave this field blank<input name="website" autocomplete="off" tabindex="-1"></label>
             </div>
-            <button class="button button-primary" type="submit">Preview enquiry</button>
+            <button class="button button-primary" type="submit">Send enquiry</button>
           </fieldset>
           <p class="enquiry-delivery-status" id="enquiry-delivery-status" role="status"></p>
-          <section class="enquiry-preview" id="enquiry-preview" aria-labelledby="preview-title" hidden>
-            <h3 id="preview-title" tabindex="-1" aria-describedby="preview-status">Enquiry preview</h3>
-            <p id="preview-status">These details are visible only in this browser. Your enquiry has not been sent.</p>
-            <dl id="preview-details"></dl>
-          </section>
+          <p class="enquiry-email" id="enquiry-email" role="status" hidden>Please email <a href="mailto:info@ironbridgemachinery.com">info@ironbridgemachinery.com</a> to send your enquiry.</p>
         </form>
       </div>
     </section>
