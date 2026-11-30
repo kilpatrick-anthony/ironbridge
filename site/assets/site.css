@@ -261,7 +261,7 @@ input, button { font: inherit; }
 .shipping-copy p { color: var(--light-text); }
 .shipping-copy .international-delivery, .shipping-copy .about { margin-top: 1.65rem; padding-top: 1.15rem; border-top: 1px solid var(--dark-line); max-width: 34rem; }
 .shipping-copy h3 + p { margin-top: .5rem; }
-.shipping-photo { min-height: 26rem; object-position: 50% 54%; }
+.shipping-photo { min-height: 26rem; object-position: 65% center; }
 
 .enquiry { background: var(--stone); }
 .enquiry-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }

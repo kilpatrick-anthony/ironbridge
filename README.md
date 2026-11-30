@@ -79,7 +79,7 @@ The photographs are illustrative. The source and licence record is below.
 | Dump trucks | Supplied by Iron Bridge | — | Converted to WebP. Responsive CSS crop. | [Volvo dump truck fleet](site/assets/photos/volvo-dump-truck-fleet.webp) |
 | Homepage inspection scene | Caterpillar, supplied by Iron Bridge | Unverified | Responsive 640 px and 1440 px WebP. | [CAT dozer undercarriage photo](https://s7d2.scene7.com/is/image/Caterpillar/CM20130805-61183-41603) |
 | Inspections page scene | Komatsu New Zealand | Unverified | Cropped to 4:3. Responsive 640 px, 1120 px and 1600 px WebP. | [Komatsu HD405 service photo](https://komatsu-nz.twic.pics/getattachment/de279885-8fbf-45de-9fea-4a521f6120ca/Service_32_Edit.jpg) |
-| Shipping | Tom Fisk | Pexels License, attribution optional | Saturation reduced, resized and converted to WebP. Responsive CSS crop. | [Drone Shot of a Docked Cargo Ship at a Port](https://www.pexels.com/photo/drone-shot-of-a-docked-cargo-ship-at-a-port-3856440/) |
+| Shipping | Published by GlobalMachEx | Unverified | Responsive 720 px, 1440 px and 1920 px WebP with CSS crop. | [Excavators lined up beside a cargo ship](https://img.globalmachex.com/u_file/2605/20/content-intake/image_479b2722-ykUKpFn7CLl.png) |
 
 <details>
 <summary>Homepage hero restoration prompt</summary>
