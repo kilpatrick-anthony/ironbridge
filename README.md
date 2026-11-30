@@ -72,7 +72,7 @@ The photographs are illustrative. The source and licence record is below.
 
 | Placement | Creator | Licence and attribution | Modifications | Source |
 | --- | --- | --- | --- | --- |
-| English hero | greens_pics (ABC Open contributor) | Unverified | Responsive 648 px and 1080 px WebP with CSS crop and dark overlay. | [Mining trucks lined up at dawn](https://www.abc.net.au/news/rural/2020-02-14/mining-industry-facing-growing-uncertainty-coronavirus-spreads/11963306) |
+| English hero | greens_pics (ABC Open contributor) | Unverified | Restored and upscaled with OpenAI ImageGen. Responsive 648 px, 1080 px and 1536 px WebP with CSS crop and dark overlay. | [Mining trucks lined up at dawn](https://www.abc.net.au/news/rural/2020-02-14/mining-industry-facing-growing-uncertainty-coronavirus-spreads/11963306) |
 | Thai hero | Supplied by Iron Bridge | — | Responsive 864 px, 1440 px and 2304 px WebP with CSS crop and dark overlay. | [Quarry dump truck](site/assets/photos/hero-th-quarry-truck-1440.webp) |
 | Excavators | Supplied by Iron Bridge | — | Cropped to 660 × 440 and converted to WebP. | [Excavator at work](site/assets/photos/excavator-at-work.webp) |
 | Telehandlers | Jongleur100 | Worldwide public-domain release by the creator, attribution optional | Cropped to 3:2, saturation reduced, resized and converted to WebP. | [JCB 532s.jpg and licence](https://commons.wikimedia.org/wiki/File:JCB_532s.jpg#Licensing) |
@@ -81,6 +81,13 @@ The photographs are illustrative. The source and licence record is below.
 | Homepage inspection scene | Caterpillar, supplied by Iron Bridge | Unverified | Responsive 640 px and 1440 px WebP. | [CAT dozer undercarriage photo](https://s7d2.scene7.com/is/image/Caterpillar/CM20130805-61183-41603) |
 | Inspections page scene | Komatsu New Zealand | Unverified | Cropped to 4:3. Responsive 640 px, 1120 px and 1600 px WebP. | [Komatsu HD405 service photo](https://komatsu-nz.twic.pics/getattachment/de279885-8fbf-45de-9fea-4a521f6120ca/Service_32_Edit.jpg) |
 | Shipping | Tom Fisk | Pexels License, attribution optional | Saturation reduced, resized and converted to WebP. Responsive CSS crop. | [Drone Shot of a Docked Cargo Ship at a Port](https://www.pexels.com/photo/drone-shot-of-a-docked-cargo-ship-at-a-port-3856440/) |
+
+<details>
+<summary>English hero restoration prompt</summary>
+
+Restoration and upscaling ONLY of the attached exact photograph, for the English website hero. Preserve the entire 3:2 frame and every composition element: dawn sky and clouds, the low viewpoint, all haul trucks and their exact locations and geometry, foreground wheel and stairways, existing CAT badges and the numerals exactly as shown, ground and horizon. Preserve the natural warmth, colors and contrast of the original. Enhance perceived clarity of fine real metal edges, railings and tire tread, clean up JPEG artifacts and harsh chroma noise, keep sky gradients natural. Use the highest useful resolution in a landscape 3:2 aspect ratio. Keep photographer's framing, lighting and original scene. Preserve partial markings exactly. Avoid any added elements, new lettering, overly processed HDR, painterly texture, or artificial halos.
+
+</details>
 
 <details>
 <summary>Prompts for the previous inspection illustrations</summary>

@@ -149,7 +149,13 @@ input, button { font: inherit; }
 .button:disabled { opacity: .6; cursor: default; }
 .text-link { font-weight: 700; text-underline-offset: .25em; }
 
-.hero { position: relative; isolation: isolate; background: var(--hero-scrim); }
+.hero {
+  --hero-photo-width: 78%;
+  position: relative;
+  isolation: isolate;
+  background: var(--hero-scrim);
+}
+.hero:lang(en) { --hero-photo-width: 72%; }
 .hero-photo, .hero:has(.hero-photo)::after {
   position: absolute;
   inset: 0;
@@ -159,7 +165,7 @@ input, button { font: inherit; }
 .hero-photo {
   z-index: -2;
   inset-inline-start: auto;
-  width: 78%;
+  width: var(--hero-photo-width);
   object-fit: cover;
   object-position: center 80%;
 }
@@ -167,7 +173,7 @@ input, button { font: inherit; }
 .hero:has(.hero-photo)::after {
   content: "";
   z-index: -1;
-  background: linear-gradient(90deg, var(--hero-scrim) 22%, rgb(23 23 20 / 94%) 29%, rgb(23 23 20 / 63%) 44%, rgb(23 23 20 / 8%) 63%, transparent 77%);
+  background: linear-gradient(90deg, var(--hero-scrim) calc(100% - var(--hero-photo-width)), rgb(23 23 20 / 94%) 29%, rgb(23 23 20 / 63%) 44%, rgb(23 23 20 / 8%) 63%, transparent 77%);
 }
 .hero-inner {
   min-height: clamp(35rem, 48vw, 47rem);
