@@ -55,7 +55,7 @@ If Vercel Deployment Protection is on, authenticate the request through the proj
 
 ## Edit the draft
 
-- Edit the English copy in `site/index.html` and Thai copy in `site/th/index.html`. Each page has its own hero photo. Both pages share the same stylesheet, enquiry script and other photos. Keep the section IDs, form field names and mode identifiers consistent across both pages. Form feedback and category prefills are defined in each page’s HTML.
+- Edit the English copy in `site/index.html` and Thai copy in `site/th/index.html`. Both pages share the same stylesheet, enquiry script and photos. Keep the section IDs, form field names and mode identifiers consistent across both pages. Form feedback and category prefills are defined in each page’s HTML.
 - Both pages use the supplied dark logo at `site/assets/photos/iron-bridge-logo-dark.png` in the header and footer. To swap it, update the image path and dimensions in both locations. The colour variables are at the top of `site/assets/site.css`. Photos are in `site/assets/photos/`. Update each photo’s alternative text, CSS crop position and credits when replacing it. You can remove an image element to use the section’s typography-led layout.
 - The footer’s LinkedIn icon links to the company page. When the remaining official URLs are available, replace each corresponding placeholder button with a link using the same `.social-link` class on both language pages.
 
@@ -72,8 +72,7 @@ The photographs are illustrative. The source and licence record is below.
 
 | Placement | Creator | Licence and attribution | Modifications | Source |
 | --- | --- | --- | --- | --- |
-| English hero | greens_pics (ABC Open contributor) | Unverified | Restored and upscaled with OpenAI ImageGen. Responsive 648 px, 1080 px and 1536 px WebP with CSS crop and dark overlay. | [Mining trucks lined up at dawn](https://www.abc.net.au/news/rural/2020-02-14/mining-industry-facing-growing-uncertainty-coronavirus-spreads/11963306) |
-| Thai hero | Supplied by Iron Bridge | — | Responsive 864 px, 1440 px and 2304 px WebP with CSS crop and dark overlay. | [Quarry dump truck](site/assets/photos/hero-th-quarry-truck-1440.webp) |
+| English and Thai homepage heroes | greens_pics (ABC Open contributor) | Unverified | Restored and upscaled with OpenAI ImageGen. Responsive 648 px, 1080 px and 1536 px WebP with CSS crop and dark overlay. | [Mining trucks lined up at dawn](https://www.abc.net.au/news/rural/2020-02-14/mining-industry-facing-growing-uncertainty-coronavirus-spreads/11963306) |
 | Excavators | Supplied by Iron Bridge | — | Cropped to 660 × 440 and converted to WebP. | [Excavator at work](site/assets/photos/excavator-at-work.webp) |
 | Telehandlers | Jongleur100 | Worldwide public-domain release by the creator, attribution optional | Cropped to 3:2, saturation reduced, resized and converted to WebP. | [JCB 532s.jpg and licence](https://commons.wikimedia.org/wiki/File:JCB_532s.jpg#Licensing) |
 | Wheel Loaders | R9 Media Photo Collective | Pexels License, attribution optional | Centre-cropped to 3:2, resized to 960 × 640 and converted to WebP. | [Bright Yellow Industrial Wheel Loader in Forest Area](https://www.pexels.com/photo/bright-yellow-industrial-wheel-loader-in-forest-area-33201219/) |
@@ -83,7 +82,7 @@ The photographs are illustrative. The source and licence record is below.
 | Shipping | Tom Fisk | Pexels License, attribution optional | Saturation reduced, resized and converted to WebP. Responsive CSS crop. | [Drone Shot of a Docked Cargo Ship at a Port](https://www.pexels.com/photo/drone-shot-of-a-docked-cargo-ship-at-a-port-3856440/) |
 
 <details>
-<summary>English hero restoration prompt</summary>
+<summary>Homepage hero restoration prompt</summary>
 
 Restoration and upscaling ONLY of the attached exact photograph, for the English website hero. Preserve the entire 3:2 frame and every composition element: dawn sky and clouds, the low viewpoint, all haul trucks and their exact locations and geometry, foreground wheel and stairways, existing CAT badges and the numerals exactly as shown, ground and horizon. Preserve the natural warmth, colors and contrast of the original. Enhance perceived clarity of fine real metal edges, railings and tire tread, clean up JPEG artifacts and harsh chroma noise, keep sky gradients natural. Use the highest useful resolution in a landscape 3:2 aspect ratio. Keep photographer's framing, lighting and original scene. Preserve partial markings exactly. Avoid any added elements, new lettering, overly processed HDR, painterly texture, or artificial halos.
 
