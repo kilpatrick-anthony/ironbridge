@@ -289,6 +289,39 @@ input, button { font: inherit; }
 .shipping-copy h3 + p { margin-top: .5rem; }
 .shipping-photo { min-height: 26rem; object-position: 65% center; }
 
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 1.75rem clamp(2rem, 6vw, 6rem);
+}
+.faq-list { border-top: 1px solid var(--line); }
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: 1rem;
+  padding-block: clamp(1rem, 2vw, 1.55rem);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.45;
+  cursor: pointer;
+  list-style: none;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+              linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+.faq-list details[open] summary::after { background-size: 100% 2px, 0 0; }
+.faq-list summary:hover, .faq-list details[open] summary { color: var(--ochre); }
+.faq-answer { max-width: 62ch; padding: 0 2rem 1rem 0; color: var(--muted); }
+.faq-actions { margin-top: 1.5rem; }
+
 .enquiry { background: var(--stone); }
 .enquiry-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; }
 .enquiry-intro > p { margin-top: 1rem; color: var(--muted); max-width: 35ch; }
@@ -386,7 +419,7 @@ html[lang="th"] .equipment-link span { font-size: clamp(1.05rem, 2vw, 1.65rem); 
 }
 
 @media (max-width: 47rem) {
-  .shipping .split:has(.feature-photo), .enquiry-grid { grid-template-columns: minmax(0, 1fr); }
+  .shipping .split:has(.feature-photo), .faq-grid, .enquiry-grid { grid-template-columns: minmax(0, 1fr); }
   .shipping-photo { min-height: 0; height: auto; aspect-ratio: 16 / 10; }
   .footer-socials { flex-basis: 100%; }
 }
