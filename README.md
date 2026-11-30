@@ -79,7 +79,7 @@ The photographs are illustrative. The source and licence record is below.
 | Wheel Loaders | R9 Media Photo Collective | Pexels License, attribution optional | Centre-cropped to 3:2, resized to 960 × 640 and converted to WebP. | [Bright Yellow Industrial Wheel Loader in Forest Area](https://www.pexels.com/photo/bright-yellow-industrial-wheel-loader-in-forest-area-33201219/) |
 | Dump trucks | Supplied by Iron Bridge | — | Converted to WebP. Responsive CSS crop. | [Volvo dump truck fleet](site/assets/photos/volvo-dump-truck-fleet.webp) |
 | Homepage inspection scene | Caterpillar, supplied by Iron Bridge | Unverified | Responsive 640 px and 1440 px WebP. | [CAT dozer undercarriage photo](https://s7d2.scene7.com/is/image/Caterpillar/CM20130805-61183-41603) |
-| Inspections page scene | Tractafric Equipment, supplied by Iron Bridge | Unverified | Responsive 480 px and 712 px WebP. | [CAT articulated dump truck photo](https://www.tractafric-equipment.com/tae_images/64ebe6696109e.jpg) |
+| Inspections page scene | Komatsu New Zealand | Unverified | Cropped to 4:3. Responsive 640 px, 1120 px and 1600 px WebP. | [Komatsu HD405 service photo](https://komatsu-nz.twic.pics/getattachment/de279885-8fbf-45de-9fea-4a521f6120ca/Service_32_Edit.jpg) |
 | Shipping | Tom Fisk | Pexels License, attribution optional | Saturation reduced, resized and converted to WebP. Responsive CSS crop. | [Drone Shot of a Docked Cargo Ship at a Port](https://www.pexels.com/photo/drone-shot-of-a-docked-cargo-ship-at-a-port-3856440/) |
 
 <details>
