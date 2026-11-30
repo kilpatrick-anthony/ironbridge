@@ -72,7 +72,7 @@ The photographs are illustrative. The source and licence record is below.
 
 | Placement | Creator | Licence and attribution | Modifications | Source |
 | --- | --- | --- | --- | --- |
-| English hero | Supplied by Iron Bridge | — | Converted to WebP. Responsive CSS crop and dark overlay. | Portside Articulated Dump Truck Inspection |
+| English hero | greens_pics (ABC Open contributor) | Unverified | Responsive 648 px and 1080 px WebP with CSS crop and dark overlay. | [Mining trucks lined up at dawn](https://www.abc.net.au/news/rural/2020-02-14/mining-industry-facing-growing-uncertainty-coronavirus-spreads/11963306) |
 | Thai hero | Supplied by Iron Bridge | — | Responsive 864 px, 1440 px and 2304 px WebP with CSS crop and dark overlay. | [Quarry dump truck](site/assets/photos/hero-th-quarry-truck-1440.webp) |
 | Excavators | Supplied by Iron Bridge | — | Cropped to 660 × 440 and converted to WebP. | [Excavator at work](site/assets/photos/excavator-at-work.webp) |
 | Telehandlers | Jongleur100 | Worldwide public-domain release by the creator, attribution optional | Cropped to 3:2, saturation reduced, resized and converted to WebP. | [JCB 532s.jpg and licence](https://commons.wikimedia.org/wiki/File:JCB_532s.jpg#Licensing) |

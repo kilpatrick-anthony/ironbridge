@@ -163,7 +163,7 @@ input, button { font: inherit; }
   object-fit: cover;
   object-position: center 80%;
 }
-.hero-photo:lang(en) { object-position: right 65%; }
+.hero-photo:lang(en) { object-position: left center; }
 .hero:has(.hero-photo)::after {
   content: "";
   z-index: -1;
@@ -349,7 +349,6 @@ html[lang="th"] .equipment-link span { font-size: clamp(1.05rem, 2vw, 1.65rem); 
   .hero:has(.hero-photo) .hero-inner { padding-top: clamp(12.5rem, 53vw, 25rem); }
   .hero-photo, .hero:has(.hero-photo)::after { height: min(67vw, 32rem); }
   .hero-photo { width: 100%; }
-  .hero-photo:lang(en) { object-position: 87% center; }
   .hero:has(.hero-photo)::after {
     background: linear-gradient(0deg, var(--hero-scrim) 0%, rgb(23 23 20 / 98%) 14%, rgb(23 23 20 / 44%) 40%, transparent 70%);
   }
