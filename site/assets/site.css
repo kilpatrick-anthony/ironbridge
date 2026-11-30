@@ -241,7 +241,7 @@ input, button { font: inherit; }
 }
 .inspection-photo-frame { margin: 0; }
 .inspection .inspection-photo-frame { display: grid; }
-.inspection-photo { min-height: 25rem; object-position: 43% center; }
+.inspection-photo { min-height: 25rem; object-position: 64% center; }
 
 .equipment + .process { padding-top: 0; }
 .process-list {
@@ -345,7 +345,7 @@ html[lang="th"] .equipment-link span { font-size: clamp(1.05rem, 2vw, 1.65rem); 
   .process-list li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .inspection .split:has(.feature-photo) { grid-template-columns: minmax(0, 1fr); }
   .inspection .split:has(.feature-photo) .feature-copy { padding-inline: var(--gutter); }
-  .inspection-photo { min-height: 0; height: auto; aspect-ratio: 3 / 2; }
+  .inspection-photo { min-height: 0; height: auto; aspect-ratio: 16 / 10; }
 }
 
 @media (max-width: 54rem) {
