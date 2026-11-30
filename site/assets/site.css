@@ -234,9 +234,8 @@ input, button { font: inherit; }
 .inspection-report p { margin-top: 0; margin-bottom: .4rem; }
 
 .inspection { background: var(--stone); }
-.inspection .split:has(.feature-photo) { width: auto; max-width: none; margin-inline: 0; }
 .inspection .split:has(.feature-photo) .feature-copy {
-  padding-inline: clamp(2rem, 6vw, 6rem) var(--gutter);
+  padding-inline-start: clamp(2rem, 6vw, 6rem);
 }
 .inspection-photo-frame { margin: 0; }
 .inspection .inspection-photo-frame { display: grid; }
@@ -343,7 +342,7 @@ html[lang="th"] .equipment-link span { font-size: clamp(1.05rem, 2vw, 1.65rem); 
   .process-list li { border-top: 1px solid var(--line); }
   .process-list li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .inspection .split:has(.feature-photo) { grid-template-columns: minmax(0, 1fr); }
-  .inspection .split:has(.feature-photo) .feature-copy { padding-inline: var(--gutter); }
+  .inspection .split:has(.feature-photo) .feature-copy { padding-inline-start: 0; }
   .inspection-photo { min-height: 0; height: auto; aspect-ratio: 16 / 10; }
 }
 
