@@ -73,17 +73,17 @@ The photographs are illustrative. The source and licence record is below.
 | Placement | Creator | Licence and attribution | Modifications | Source |
 | --- | --- | --- | --- | --- |
 | English hero | Supplied by Iron Bridge | — | Converted to WebP. Responsive CSS crop and dark overlay. | Portside Articulated Dump Truck Inspection |
-| Thai hero | Visen Group | Pexels License, attribution optional | Jumper logo removed. Resized and converted to WebP. Responsive CSS crop and dark overlay. | [Industrial Worker Operating Control Panel](https://www.pexels.com/photo/industrial-worker-operating-control-panel-37769416/) |
-| Excavators | Janez Temlin | Pexels License, attribution optional | Centre-cropped to 3:2, resized to 960 × 640 and converted to WebP. | [Yellow Excavator at a Construction Site Outdoors](https://www.pexels.com/photo/yellow-excavator-at-a-construction-site-outdoors-37393681/) |
+| Thai hero | Supplied by Iron Bridge | — | Converted to WebP. Responsive CSS crop and dark overlay. | [Quarry crusher](site/assets/photos/quarry-crusher.webp) |
+| Excavators | Supplied by Iron Bridge | — | Cropped to 660 × 440 and converted to WebP. | [Excavator at work](site/assets/photos/excavator-at-work.webp) |
 | Telehandlers | Jongleur100 | Worldwide public-domain release by the creator, attribution optional | Cropped to 3:2, saturation reduced, resized and converted to WebP. | [JCB 532s.jpg and licence](https://commons.wikimedia.org/wiki/File:JCB_532s.jpg#Licensing) |
 | Wheel Loaders | R9 Media Photo Collective | Pexels License, attribution optional | Centre-cropped to 3:2, resized to 960 × 640 and converted to WebP. | [Bright Yellow Industrial Wheel Loader in Forest Area](https://www.pexels.com/photo/bright-yellow-industrial-wheel-loader-in-forest-area-33201219/) |
-| Dump trucks | David McElwee | Pexels License, attribution optional | Centre-cropped to 3:2, resized to 960 × 640 and converted to WebP. | [A Dump Truck on a Construction Site](https://www.pexels.com/photo/a-dump-truck-on-a-construction-site-14475776/) |
-| Homepage inspection scene | OpenAI ImageGen | AI-generated illustration | Responsive 640 px and 1440 px WebP. | [Wide yard scene](site/assets/photos/inspection-yard-1440.webp) |
-| Inspections page scene | OpenAI ImageGen | AI-generated illustration | Responsive 640 px and 1440 px WebP. | [Closer laptop view](site/assets/photos/inspection-laptop-1440.webp) |
+| Dump trucks | Supplied by Iron Bridge | — | Converted to WebP. Responsive CSS crop. | [Volvo dump truck fleet](site/assets/photos/volvo-dump-truck-fleet.webp) |
+| Homepage inspection scene | Caterpillar, supplied by Iron Bridge | Unverified | Responsive 640 px and 1440 px WebP. | [CAT dozer undercarriage photo](https://s7d2.scene7.com/is/image/Caterpillar/CM20130805-61183-41603) |
+| Inspections page scene | Tractafric Equipment, supplied by Iron Bridge | Unverified | Responsive 480 px and 712 px WebP. | [CAT articulated dump truck photo](https://www.tractafric-equipment.com/tae_images/64ebe6696109e.jpg) |
 | Shipping | Tom Fisk | Pexels License, attribution optional | Saturation reduced, resized and converted to WebP. Responsive CSS crop. | [Drone Shot of a Docked Cargo Ship at a Port](https://www.pexels.com/photo/drone-shot-of-a-docked-cargo-ship-at-a-port-3856440/) |
 
 <details>
-<summary>Inspection image prompts</summary>
+<summary>Prompts for the previous inspection illustrations</summary>
 
 **Homepage.** Photorealistic documentary photograph, landscape 3:2, for Iron Bridge Machinery's homepage inspection section. A machinery technician in credible plain dark navy workwear and safety boots uses an open rugged laptop on a small stable work stand next to an open side service panel on a used yellow tracked excavator in a gravel equipment yard. Natural working pose, attention on the laptop, laptop screen viewed obliquely with no legible text. Show the excavator cab, tracks and base of the boom so it is clearly a tracked excavator, and show the open service panel with believable dark hydraulic components. Focus on the midground and fit the technician, laptop and open panel together across the central 65% of the frame with breathing room around them. Ordinary diffused daylight, slightly dusty worn paint and boots, documentary realism. No logos, captions, glowing interfaces, handshakes or dramatic effects.
 

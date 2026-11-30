@@ -161,7 +161,7 @@ input, button { font: inherit; }
   inset-inline-start: auto;
   width: 78%;
   object-fit: cover;
-  object-position: right top;
+  object-position: 58% center;
 }
 .hero-photo:lang(en) { object-position: right 65%; }
 .hero:has(.hero-photo)::after {
