@@ -15,6 +15,7 @@
   <script src="/assets/maps/coverage.js" type="module"></script>
   <script src="assets/enquiry.js" defer></script>
   <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/equipment.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -67,12 +68,18 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="machinery" tabindex="-1">Machinery we can help source</h2>
-          <p>Choose a machine type to start your enquiry.</p>
+          <div class="equipment-toolbar">
+            <p>Choose a machine type to start your enquiry.</p>
+            <div class="equipment-controls" hidden>
+              <button type="button" aria-label="Previous machinery" aria-controls="equipment-list">←</button>
+              <button type="button" aria-label="Next machinery" aria-controls="equipment-list">→</button>
+            </div>
+          </div>
         </div>
-        <ul class="equipment-list" role="list">
+        <ul class="equipment-list" id="equipment-list" role="list">
           <li>
             <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="Excavator">
-              <img src="assets/photos/excavator-at-work.webp" alt="" loading="lazy" decoding="async">
+              <img src="/assets/photos/cat-excavator-fleet.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
               <span>Excavators</span>
             </a>
           </li>
@@ -84,7 +91,7 @@
           </li>
           <li>
             <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="Wheel loader">
-              <img src="assets/photos/wheel-loader.webp" alt="" loading="lazy" decoding="async">
+              <img src="/assets/photos/volvo-l350h-wheel-loader.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
               <span>Wheel Loaders</span>
             </a>
           </li>
@@ -92,6 +99,30 @@
             <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="Dump truck">
               <img src="assets/photos/volvo-dump-truck-fleet.webp" alt="" loading="lazy" decoding="async">
               <span>Dump Trucks</span>
+            </a>
+          </li>
+          <li>
+            <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="Screener or crusher">
+              <img src="/assets/photos/inspection-cat-dump-truck-712.webp" alt="" loading="lazy" decoding="async">
+              <span>Screeners &amp; Crushers</span>
+            </a>
+          </li>
+          <li>
+            <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="Bulldozer">
+              <img src="/assets/photos/cat-d10t2-bulldozer.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
+              <span>Bulldozers</span>
+            </a>
+          </li>
+          <li>
+            <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="Crane">
+              <img src="/assets/photos/ace-mobile-crane.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
+              <span>Cranes</span>
+            </a>
+          </li>
+          <li>
+            <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="Truck">
+              <img src="/assets/photos/red-haulage-truck.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
+              <span>Trucks</span>
             </a>
           </li>
         </ul>

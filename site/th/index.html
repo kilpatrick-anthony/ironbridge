@@ -15,6 +15,7 @@
   <script src="/assets/maps/coverage.js" type="module"></script>
   <script src="/assets/enquiry.js" defer></script>
   <script src="/assets/navigation.js" defer></script>
+  <script src="/assets/equipment.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">ข้ามไปยังเนื้อหา</a>
@@ -67,12 +68,18 @@
       <div class="wrap">
         <div class="section-heading">
           <h2 id="machinery" tabindex="-1">เครื่องจักรที่เราช่วยจัดหาได้</h2>
-          <p>เลือกประเภทเครื่องจักรเพื่อเริ่มกรอกแบบฟอร์ม</p>
+          <div class="equipment-toolbar">
+            <p>เลือกประเภทเครื่องจักรเพื่อเริ่มกรอกแบบฟอร์ม</p>
+            <div class="equipment-controls" hidden>
+              <button type="button" aria-label="ดูเครื่องจักรก่อนหน้า" aria-controls="equipment-list">←</button>
+              <button type="button" aria-label="ดูเครื่องจักรถัดไป" aria-controls="equipment-list">→</button>
+            </div>
+          </div>
         </div>
-        <ul class="equipment-list" role="list">
+        <ul class="equipment-list" id="equipment-list" role="list">
           <li>
             <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="รถขุด">
-              <img src="/assets/photos/excavator-at-work.webp" alt="" loading="lazy" decoding="async">
+              <img src="/assets/photos/cat-excavator-fleet.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
               <span>รถขุด</span>
             </a>
           </li>
@@ -84,7 +91,7 @@
           </li>
           <li>
             <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="รถตักล้อยาง">
-              <img src="/assets/photos/wheel-loader.webp" alt="" loading="lazy" decoding="async">
+              <img src="/assets/photos/volvo-l350h-wheel-loader.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
               <span>รถตักล้อยาง</span>
             </a>
           </li>
@@ -92,6 +99,30 @@
             <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="รถบรรทุกเทท้าย">
               <img src="/assets/photos/volvo-dump-truck-fleet.webp" alt="" loading="lazy" decoding="async">
               <span>รถบรรทุกเทท้าย</span>
+            </a>
+          </li>
+          <li>
+            <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="เครื่องคัดแยกหรือเครื่องบด">
+              <img src="/assets/photos/inspection-cat-dump-truck-712.webp" alt="" loading="lazy" decoding="async">
+              <span>เครื่องคัดแยกและเครื่องบด</span>
+            </a>
+          </li>
+          <li>
+            <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="รถดันดิน">
+              <img src="/assets/photos/cat-d10t2-bulldozer.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
+              <span>รถดันดิน</span>
+            </a>
+          </li>
+          <li>
+            <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="เครน">
+              <img src="/assets/photos/ace-mobile-crane.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
+              <span>เครน</span>
+            </a>
+          </li>
+          <li>
+            <a class="equipment-link" href="#enquiry" data-enquiry="source" data-machine="รถบรรทุก">
+              <img src="/assets/photos/red-haulage-truck.webp" alt="" width="720" height="720" loading="lazy" decoding="async">
+              <span>รถบรรทุก</span>
             </a>
           </li>
         </ul>

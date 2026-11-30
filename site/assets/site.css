@@ -199,20 +199,48 @@ input, button { font: inherit; }
 .lede { max-width: 35ch; color: var(--light-text); font-size: clamp(1.1rem, 1.65vw, 1.35rem); }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 
+.equipment-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+}
+.equipment-controls { display: flex; gap: .45rem; }
+.equipment-controls button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--ochre);
+  background: var(--paper);
+  color: var(--ochre);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.equipment-controls button:not([aria-disabled="true"]):hover { background: var(--ochre); color: var(--white); }
+.equipment-controls button[aria-disabled="true"] { opacity: .5; cursor: default; }
 .equipment-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(10rem, 22%, 18rem);
   gap: clamp(.8rem, 1.7vw, 1.5rem);
   list-style: none;
-  padding: 0;
+  padding: 0 0 .65rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--ochre) var(--stone);
+}
+.equipment-list li { min-width: 0; scroll-snap-align: start; }
+@media (prefers-reduced-motion: no-preference) {
+  .equipment-list { scroll-behavior: smooth; }
 }
 .equipment-link {
   display: block;
+  height: 100%;
   border-bottom: 1px solid var(--line);
   text-decoration: none;
 }
 .equipment-link:hover { border-color: var(--ochre); }
-.equipment-link img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--stone); }
+.equipment-link:focus-visible { outline-offset: -3px; }
+.equipment-link img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--stone); }
 .equipment-link span {
   display: block;
   padding-block: .7rem .85rem;
@@ -337,7 +365,7 @@ html[lang="th"] .equipment-link span { font-size: clamp(1.05rem, 2vw, 1.65rem); 
 }
 
 @media (max-width: 60rem) {
-  .equipment-list, .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
+  .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; }
   .process-list { border-top: 0; }
   .process-list li { border-top: 1px solid var(--line); }
   .process-list li:nth-child(odd) { padding-left: 0; border-left: 0; }
