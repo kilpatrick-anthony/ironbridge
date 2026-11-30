@@ -161,7 +161,7 @@ input, button { font: inherit; }
   inset-inline-start: auto;
   width: 78%;
   object-fit: cover;
-  object-position: 58% center;
+  object-position: center 80%;
 }
 .hero-photo:lang(en) { object-position: right 65%; }
 .hero:has(.hero-photo)::after {
@@ -352,6 +352,9 @@ html[lang="th"] .equipment-link span { font-size: clamp(1.05rem, 2vw, 1.65rem); 
   .hero-photo:lang(en) { object-position: 87% center; }
   .hero:has(.hero-photo)::after {
     background: linear-gradient(0deg, var(--hero-scrim) 0%, rgb(23 23 20 / 98%) 14%, rgb(23 23 20 / 44%) 40%, transparent 70%);
+  }
+  .hero:lang(th):has(.hero-photo)::after {
+    background: linear-gradient(0deg, var(--hero-scrim) 0%, rgb(23 23 20 / 98%) 14%, rgb(23 23 20 / 30%) 33%, transparent 55%);
   }
   .hero h1 { font-size: clamp(4.4rem, 12.3vw, 5.4rem); }
 }

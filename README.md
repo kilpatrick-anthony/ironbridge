@@ -73,7 +73,7 @@ The photographs are illustrative. The source and licence record is below.
 | Placement | Creator | Licence and attribution | Modifications | Source |
 | --- | --- | --- | --- | --- |
 | English hero | Supplied by Iron Bridge | — | Converted to WebP. Responsive CSS crop and dark overlay. | Portside Articulated Dump Truck Inspection |
-| Thai hero | Supplied by Iron Bridge | — | Converted to WebP. Responsive CSS crop and dark overlay. | [Quarry crusher](site/assets/photos/quarry-crusher.webp) |
+| Thai hero | Supplied by Iron Bridge | — | Responsive 864 px, 1440 px and 2304 px WebP with CSS crop and dark overlay. | [Quarry dump truck](site/assets/photos/hero-th-quarry-truck-1440.webp) |
 | Excavators | Supplied by Iron Bridge | — | Cropped to 660 × 440 and converted to WebP. | [Excavator at work](site/assets/photos/excavator-at-work.webp) |
 | Telehandlers | Jongleur100 | Worldwide public-domain release by the creator, attribution optional | Cropped to 3:2, saturation reduced, resized and converted to WebP. | [JCB 532s.jpg and licence](https://commons.wikimedia.org/wiki/File:JCB_532s.jpg#Licensing) |
 | Wheel Loaders | R9 Media Photo Collective | Pexels License, attribution optional | Centre-cropped to 3:2, resized to 960 × 640 and converted to WebP. | [Bright Yellow Industrial Wheel Loader in Forest Area](https://www.pexels.com/photo/bright-yellow-industrial-wheel-loader-in-forest-area-33201219/) |
