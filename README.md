@@ -77,7 +77,7 @@ The photographs are illustrative. The source and licence record is below.
 | Telehandlers | Jongleur100 | Worldwide public-domain release by the creator, attribution optional | Cropped to 3:2, saturation reduced, resized and converted to WebP. | [JCB 532s.jpg and licence](https://commons.wikimedia.org/wiki/File:JCB_532s.jpg#Licensing) |
 | Wheel Loaders | R9 Media Photo Collective | Pexels License, attribution optional | Centre-cropped to 3:2, resized to 960 × 640 and converted to WebP. | [Bright Yellow Industrial Wheel Loader in Forest Area](https://www.pexels.com/photo/bright-yellow-industrial-wheel-loader-in-forest-area-33201219/) |
 | Dump trucks | Supplied by Iron Bridge | — | Converted to WebP. Responsive CSS crop. | [Volvo dump truck fleet](site/assets/photos/volvo-dump-truck-fleet.webp) |
-| Homepage inspection scene | Caterpillar | Unverified | Responsive 768 px, 1600 px and 2200 px WebP with CSS crop. | [CAT excavator loading a truck in a quarry](https://www.cat.com/en_US/articles/for-owners/find-the-correct-truck-pass-match.html) |
+| Homepage inspection scene | Caterpillar | Unverified | Restored with OpenAI ImageGen. Responsive 864 px, 1360 px and 1805 px WebP with CSS crop. | [CAT excavator loading a truck in a quarry](https://www.cat.com/en_US/articles/for-owners/find-the-correct-truck-pass-match.html) |
 | Inspections page scene | Komatsu New Zealand | Unverified | Cropped to 4:3. Responsive 640 px, 1120 px and 1600 px WebP. | [Komatsu HD405 service photo](https://komatsu-nz.twic.pics/getattachment/de279885-8fbf-45de-9fea-4a521f6120ca/Service_32_Edit.jpg) |
 | Sample report and Inspections galleries | Delta Machinery | Unverified | Four views of stock E05928, resized to 1440 × 960. WebP in the gallery and JPEG in the PDF. | [CAT 320 photo set](https://www.deltaheavymachinery.com/en/stock/e05928/) |
 | Shipping | Published by GlobalMachEx | Unverified | Responsive 720 px, 1440 px and 1920 px WebP with CSS crop. | [Excavators lined up beside a cargo ship](https://img.globalmachex.com/u_file/2605/20/content-intake/image_479b2722-ykUKpFn7CLl.png) |
@@ -86,6 +86,13 @@ The photographs are illustrative. The source and licence record is below.
 <summary>Homepage hero restoration prompt</summary>
 
 Restoration and upscaling ONLY of the attached exact photograph, for the English website hero. Preserve the entire 3:2 frame and every composition element: dawn sky and clouds, the low viewpoint, all haul trucks and their exact locations and geometry, foreground wheel and stairways, existing CAT badges and the numerals exactly as shown, ground and horizon. Preserve the natural warmth, colors and contrast of the original. Enhance perceived clarity of fine real metal edges, railings and tire tread, clean up JPEG artifacts and harsh chroma noise, keep sky gradients natural. Use the highest useful resolution in a landscape 3:2 aspect ratio. Keep photographer's framing, lighting and original scene. Preserve partial markings exactly. Avoid any added elements, new lettering, overly processed HDR, painterly texture, or artificial halos.
+
+</details>
+
+<details>
+<summary>Homepage inspection photo restoration prompt</summary>
+
+Conservative photo restoration and detail enhancement only. Restore this exact wide documentary photograph for a heavy equipment website. Preserve the framing and the full original wide approximately 2.07:1 composition, with the complete dump truck on the lower left and entire excavator on the upper right. Match the yellow Caterpillar excavator and the CAT 725 articulated dump truck exactly. Lock the boom, stick, hydraulic cylinders and hoses, quick coupler, downward-facing bucket, cutting edge and teeth, truck bed, visible tires, equipment markings, and the placement of the machinery to the input. Improve perceived sharpness on existing edges while reducing resampling softness and compression noise, with gentle natural daylight, realistic rock textures, and the original blue sky and colors. Keep the source photograph's technical geometry intact. Preserve all visible equipment labels with original text. No extra parts, new vehicles, artificial halos, HDR, or reframing.
 
 </details>
 
