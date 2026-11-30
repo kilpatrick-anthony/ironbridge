@@ -232,7 +232,6 @@ input, button { font: inherit; }
 .feature-copy .inspection-actions .button { margin-top: 0; }
 .inspection-report { margin-top: 1.55rem; }
 .inspection-report p { margin-top: 0; margin-bottom: .4rem; }
-.inspection-report .sample-note { margin-top: .55rem; font-size: .875rem; }
 
 .inspection { background: var(--stone); }
 .inspection .split:has(.feature-photo) { width: auto; max-width: none; margin-inline: 0; }

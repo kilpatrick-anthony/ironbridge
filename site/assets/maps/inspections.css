@@ -247,7 +247,6 @@
 .machine-facts dt { color: var(--muted); font-size: .875rem; }
 .condition-list { margin-top: .75rem; }
 .condition-list > div { padding-block: .45rem; }
-.example-disclosure { margin-top: .95rem; color: var(--muted); font-size: .875rem; }
 .example-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.1rem; margin-top: 1rem; }
 
 @media (prefers-reduced-motion: no-preference) {
